@@ -1,183 +1,157 @@
-
-# 📔 Jia — Calendar-Based Digital Diary
+# Jia
 
 > Every day has a story. Save yours.
 
-![Flutter](https://img.shields.io/badge/Flutter-App-02569B?logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-Language-0175C2?logo=dart&logoColor=white)
-![Project](https://img.shields.io/badge/Project-Jia-blue)
-![Category](https://img.shields.io/badge/Category-Digital%20Diary-green)
-[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github&logoColor=white)](https://github.com/AkshayKPrajapati/jia)
+![Flutter](https://img.shields.io/badge/Flutter-3.47%2B-02569B?logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-3.14%2B-0175C2?logo=dart&logoColor=white)
+![Storage](https://img.shields.io/badge/Storage-On--device-green)
 
-## 📖 About Jia
+Jia is a Flutter application for writing and organizing personal notes, with all data stored on your device. The long-term goal is a calendar-based digital diary where you can write and revisit entries by date.
 
-**Jia** is a calendar-based digital diary application built with Flutter and Dart. It is designed to give users a personal space to write, organize, and revisit their daily experiences, thoughts, memories, and notes.
+> **Project status:** In development. The current build is a notes app and appears as **Folio Notes** in its interface. The calendar-based diary view is planned but not yet implemented.
 
-Instead of scrolling through endless notes, users can navigate their diary by date using a calendar.
+## Table of Contents
 
-**Select a date. Write your story. Save your memories.**
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+- [Usage](#usage)
+- [Project Structure](#project-structure)
+- [Data Storage](#data-storage)
+- [Known Limitations](#known-limitations)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [Sponsorship](#sponsorship)
+- [Author](#author)
+- [License](#license)
 
-## ✨ Core Features
+## Features
 
-- 📅 Calendar-based diary navigation
-- 📝 Date-wise diary entries
-- 📖 Daily journaling
-- 💭 Personal thoughts and notes
-- 🕰️ Revisit previous diary entries
-- 📱 Simple and intuitive mobile experience
+| Area | Capabilities |
+| --- | --- |
+| Notes | Create, edit, and delete notes, with confirmation before deleting or discarding changes |
+| Organization | Four categories (Personal, Work, Ideas, Checklist) and pinned notes |
+| Search and filter | Search titles, content, and categories; filter by category, pinned, or reminders |
+| Reminders | Pick a date and time, or use the "In 1 hour" and "Tomorrow 9 AM" shortcuts |
+| Alerts | In-app alert history with an unread count |
+| Appearance | Light, dark, and system themes |
+| Responsive layout | Bottom navigation on narrow screens, side navigation rail on wide screens |
+| Bug reporting | Record issues with device details and an optional screenshot, saved locally |
 
-## 📲 How It Works
-
-1. Open the Jia application.
-2. Select a date from the calendar.
-3. Write your diary entry.
-4. Save the entry for the selected date.
-5. Revisit that date whenever you want to read your memories.
-
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Technology | Purpose |
 | --- | --- |
-| Flutter | Application framework |
-| Dart | Programming language |
-| Git | Version control |
-| GitHub | Source code hosting and collaboration |
+| [Flutter](https://flutter.dev) | Application framework |
+| [Dart](https://dart.dev) | Programming language |
+| [shared_preferences](https://pub.dev/packages/shared_preferences) | Local data storage |
+| [image_picker](https://pub.dev/packages/image_picker) | Screenshot selection for bug reports |
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
-- Flutter SDK
-- Dart SDK (included with Flutter)
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) 3.47.0 or later (includes Dart 3.14 or later)
 - Git
-- Android Studio or VS Code
-- Android emulator or physical device
+- An IDE such as Android Studio or VS Code
+- A target device, emulator, or browser, with the matching platform toolchain
 
-### 1. Clone the Repository
+### Installation
 
 ```bash
 git clone https://github.com/AkshayKPrajapati/jia.git
-```
-
-### 2. Navigate to the Project
-
-```bash
 cd jia
-```
-
-### 3. Install Dependencies
-
-```bash
 flutter pub get
 ```
 
-### 4. Verify Your Flutter Environment
+### Running the App
 
 ```bash
-flutter doctor
+flutter doctor              # Check your environment
+flutter devices             # List available devices
+flutter run -d <device-id>  # Run on a chosen device
 ```
 
-### 5. Run the Application
+The repository includes project folders for Android, iOS, web, Windows, macOS, and Linux.
 
-```bash
-flutter run
+## Usage
+
+1. Tap **New note**.
+2. Enter a title, your text, or both.
+3. Choose a category, and optionally pin the note or set a reminder.
+4. Tap the check icon to save.
+5. Use the search bar and filter chips to find the note later.
+
+Theme settings, reminder alerts, and bug reporting are under the **More** tab.
+
+## Project Structure
+
+```text
+jia/
+├── lib/
+│   └── main.dart     # Application code: models, storage, and UI
+├── test/             # Widget tests
+├── android/          # Platform projects
+├── ios/
+├── web/
+├── windows/
+├── macos/
+├── linux/
+└── pubspec.yaml      # Dependencies and project metadata
 ```
 
-To list available devices:
+## Data Storage
 
-```bash
-flutter devices
-```
+Notes, alerts, bug reports, and settings are stored locally using `shared_preferences`.
 
-## 🗺️ Project Roadmap
+- No account is required, and the app has no cloud sync or backup feature.
+- Stored data is **not encrypted** by the app. Avoid saving passwords or other sensitive information.
+- Bug reports stay on the device and are not sent to the developer. To report a problem to the project, [open a GitHub issue](https://github.com/AkshayKPrajapati/jia/issues).
 
-The following features are proposed for future development.
+## Known Limitations
 
-- [ ] Create, read, update, and delete diary entries
+- Reminders appear only while the app is open. System notifications are not supported.
+- Image selection on iOS requires a photo library usage description in `ios/Runner/Info.plist`, which has not yet been added.
+- The bundled widget test is still the Flutter template and does not match the app.
+
+## Roadmap
+
+- [ ] Calendar-based diary view with date-wise entries
 - [ ] Mood tracking
-- [ ] Search and filter diary entries
-- [ ] Image attachments
-- [ ] Dark mode
-- [ ] Daily journaling reminders
-- [ ] Secure authentication
+- [ ] Image attachments for notes
+- [ ] System notifications and daily journaling reminders
+- [ ] Secure authentication and encrypted storage
 - [ ] Cloud backup and synchronization
-- [ ] Export diary entries
+- [ ] Export entries
 - [ ] Creative surprises and hidden Easter eggs
 
-## 🤝 Contributing
+## Contributing
 
-Contributions, suggestions, and improvements are always welcome!
+Contributions are welcome, including bug reports, feature ideas, design improvements, documentation, and code.
 
-You can contribute by:
-
-- Reporting bugs
-- Suggesting new features
-- Improving UI/UX
-- Improving documentation
-- Optimizing application performance
-- Submitting pull requests
-
-### How to Contribute
-
-1. Fork this repository.
-2. Create a new branch.
-3. Make your changes.
-4. Commit and push your changes.
+1. Fork the repository.
+2. Create a branch: `git checkout -b feature/your-feature`
+3. Commit your changes: `git commit -m "Add your feature"`
+4. Push the branch: `git push origin feature/your-feature`
 5. Open a pull request.
 
-For major changes, please open an issue first to discuss your ideas.
+For major changes, please open an issue first to discuss your proposal.
 
-## 💖 Sponsorships Are Welcome!
+## Sponsorship
 
-Jia is an independent Flutter project. If you believe in its vision and would like to support its development, sponsorships are always welcome.
+Jia is an independent project. You can support it through financial sponsorship, hosting and infrastructure, UI/UX design, development tools, technology partnerships, or project promotion.
 
-### Ways to Support Jia
+For sponsorship or collaboration enquiries, email [infotechdeveloperswork@gmail.com](mailto:infotechdeveloperswork@gmail.com).
 
-- 💰 Financial sponsorship
-- ☁️ Hosting and cloud infrastructure
-- 🎨 UI/UX design contributions
-- 🛠️ Development tools and services
-- 🤝 Technology partnerships
-- 📢 Project promotion
+Starring the repository also helps others discover the project.
 
-Your support can help improve Jia, accelerate feature development, and create a better digital diary experience.
+## Author
 
-### Become a Sponsor
+**Akshay Kumar Prajapati**, Java Backend Developer
 
-For sponsorships, partnerships, or collaboration opportunities, please contact:
+- GitHub: [@AkshayKPrajapati](https://github.com/AkshayKPrajapati)
+- Email: [infotechdeveloperswork@gmail.com](mailto:infotechdeveloperswork@gmail.com)
 
-- **Email:** [infotechdeveloperswork@gmail.com](mailto:infotechdeveloperswork@gmail.com)
-- **GitHub:** [AkshayKPrajapati](https://github.com/AkshayKPrajapati)
+## License
 
-Every contribution, big or small, is appreciated.
-
-
-## 👨‍💻 Developer
-
-**Akshay Kumar Prajapati**
-
-Java Backend Developer
-
-- **GitHub:** [AkshayKPrajapati](https://github.com/AkshayKPrajapati)
-- **Email:** [infotechdeveloperswork@gmail.com](mailto:infotechdeveloperswork@gmail.com)
-- **Project Repository:** [Jia](https://github.com/AkshayKPrajapati/jia)
-
-## ⭐ Support the Project
-
-If you like Jia or find the project useful:
-
-- ⭐ Star the repository.
-- 🍴 Fork the project.
-- 🐛 Report issues.
-- 💡 Share your ideas.
-- 💖 Consider sponsoring development.
-
----
-
-<p align="center">
-  <b>📔 Jia — Every day has a story. Save yours.</b>
-</p>
-
-<p align="center">
-  Made with ❤️ by Akshay Kumar Prajapati
-</p>
+This repository does not currently include a license file.
