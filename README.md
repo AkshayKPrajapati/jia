@@ -93,7 +93,6 @@ flutter devices
 
 The following features are proposed for future development.
 
-- [ ] User registration and login
 - [ ] Create, read, update, and delete diary entries
 - [ ] Mood tracking
 - [ ] Search and filter diary entries
@@ -152,13 +151,6 @@ For sponsorships, partnerships, or collaboration opportunities, please contact:
 
 Every contribution, big or small, is appreciated.
 
-## 🎁 Surprises Are Also Welcome!
-
-Have a creative idea, an unexpected feature, a fun Easter egg, or something unique to add to Jia?
-
-Surprises are always welcome!
-
-Whether it's a small creative addition or a completely new feature, your ideas can make Jia more special.
 
 ## 👨‍💻 Developer
 
