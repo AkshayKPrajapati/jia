@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'screens/home_screen.dart';
+import 'screens/diary_screen.dart';
+import 'screens/settings_screen.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const MyApp());
 }
 
@@ -9,9 +13,15 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: MainScreen(),
+      title: 'My Diary',
+      theme: ThemeData(
+        useMaterial3: true,
+        colorSchemeSeed: Colors.deepPurple,
+        scaffoldBackgroundColor: const Color(0xffF7F5FC),
+      ),
+      home: const MainScreen(),
     );
   }
 }
@@ -26,40 +36,32 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int selectedIndex = 0;
 
-  final List<Widget> pages = const [
-    HomePage(),
-    MarketPage(),
-    SettingsPage(),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final pages = [
+      const HomeScreen(),
+      const DiaryScreen(),
+      const SettingsScreen(),
+    ];
+
     return Scaffold(
-      body: pages[selectedIndex],
-
-      floatingActionButtonLocation:
-          FloatingActionButtonLocation.centerFloat,
-
-      floatingActionButton: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 25),
+      body: IndexedStack(
+        index: selectedIndex,
+        children: pages,
+      ),
+      bottomNavigationBar: Container(
+        margin: const EdgeInsets.all(15),
         padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
-          color: Colors.black87,
+          color: Colors.deepPurple,
           borderRadius: BorderRadius.circular(30),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black26,
-              blurRadius: 15,
-              offset: Offset(0, 5),
-            ),
-          ],
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            navItem(Icons.home, "Home", 0),
-            navItem(Icons.store, "Market", 1),
-            navItem(Icons.settings, "Settings", 2),
+            navItem(Icons.home, 'Home', 0),
+            navItem(Icons.menu_book, 'Diary', 1),
+            navItem(Icons.settings, 'Settings', 2),
           ],
         ),
       ),
@@ -67,7 +69,7 @@ class _MainScreenState extends State<MainScreen> {
   }
 
   Widget navItem(IconData icon, String title, int index) {
-    bool isSelected = selectedIndex == index;
+    final selected = selectedIndex == index;
 
     return GestureDetector(
       onTap: () {
@@ -82,77 +84,26 @@ class _MainScreenState extends State<MainScreen> {
           vertical: 10,
         ),
         decoration: BoxDecoration(
-          color: isSelected ? Colors.blue : Colors.transparent,
+          color: selected ? Colors.white : Colors.transparent,
           borderRadius: BorderRadius.circular(25),
         ),
         child: Row(
           children: [
             Icon(
               icon,
-              color: Colors.white,
+              color: selected ? Colors.deepPurple : Colors.white,
             ),
-            if (isSelected) ...[
-              const SizedBox(width: 6),
+            if (selected) ...[
+              const SizedBox(width: 5),
               Text(
                 title,
                 style: const TextStyle(
-                  color: Colors.white,
+                  color: Colors.deepPurple,
                   fontWeight: FontWeight.bold,
                 ),
               ),
             ],
           ],
-        ),
-      ),
-    );
-  }
-}
-
-// HOME PAGE
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text(
-          "Home Page",
-          style: TextStyle(fontSize: 28),
-        ),
-      ),
-    );
-  }
-}
-
-// MARKET PAGE
-class MarketPage extends StatelessWidget {
-  const MarketPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text(
-          "Market Page",
-          style: TextStyle(fontSize: 28),
-        ),
-      ),
-    );
-  }
-}
-
-// SETTINGS PAGE
-class SettingsPage extends StatelessWidget {
-  const SettingsPage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text(
-          "Settings Page",
-          style: TextStyle(fontSize: 28),
         ),
       ),
     );
