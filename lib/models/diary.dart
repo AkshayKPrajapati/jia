@@ -1,4 +1,3 @@
-
 class Diary {
   final int? id;
   final String title;
@@ -18,9 +17,10 @@ class Diary {
     this.imagePath,
   });
 
+  // Convert Diary object to SQLite Map
   Map<String, dynamic> toMap() {
     return {
-      'id': id,
+      if (id != null) 'id': id,
       'title': title,
       'content': content,
       'category': category,
@@ -30,6 +30,7 @@ class Diary {
     };
   }
 
+  // Convert SQLite Map to Diary object
   factory Diary.fromMap(Map<String, dynamic> map) {
     return Diary(
       id: map['id'] as int?,
@@ -37,8 +38,29 @@ class Diary {
       content: map['content'] as String,
       category: map['category'] as String,
       date: map['date'] as String,
-      favorite: map['favorite'] as int? ?? 0,
+      favorite: (map['favorite'] as num?)?.toInt() ?? 0,
       imagePath: map['imagePath'] as String?,
+    );
+  }
+
+  // Copy existing Diary with updated values
+  Diary copyWith({
+    int? id,
+    String? title,
+    String? content,
+    String? category,
+    String? date,
+    int? favorite,
+    String? imagePath,
+  }) {
+    return Diary(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      content: content ?? this.content,
+      category: category ?? this.category,
+      date: date ?? this.date,
+      favorite: favorite ?? this.favorite,
+      imagePath: imagePath ?? this.imagePath,
     );
   }
 }

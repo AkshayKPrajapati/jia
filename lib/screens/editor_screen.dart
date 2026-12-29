@@ -1,9 +1,8 @@
-import 'dart:io';
+import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:path/path.dart' as p;
 
 import '../database/db_helper.dart';
 import '../models/diary.dart';
@@ -26,9 +25,14 @@ class _EditorScreenState extends State<EditorScreen> {
   String category = 'Personal';
   String? imagePath;
 
+  Uint8List? imageBytes;
+
   bool saving = false;
+  bool pickingImage = false;
 
   final categories = ['Personal', 'Study', 'Work', 'Travel', 'Family', 'Other'];
+
+  static const String imagePrefix = 'diary_image_base64:';
 
   @override
   void initState() {
@@ -43,48 +47,63 @@ class _EditorScreenState extends State<EditorScreen> {
           : 'Other';
 
       imagePath = widget.diary!.imagePath;
+
+      loadExistingImage();
     }
   }
 
+  // Load existing Base64 image
+  void loadExistingImage() {
+    if (imagePath == null) return;
+
+    if (imagePath!.startsWith(imagePrefix)) {
+      try {
+        final encoded = imagePath!.substring(imagePrefix.length);
+        imageBytes = base64Decode(encoded);
+      } catch (e) {
+        debugPrint('Image decode error: $e');
+      }
+    }
+  }
+
+  // Pick image from gallery or camera
   Future<void> pickImage(ImageSource source) async {
+    if (pickingImage) return;
+
+    setState(() => pickingImage = true);
+
     try {
       final XFile? image = await picker.pickImage(
         source: source,
-        imageQuality: 80,
-        maxWidth: 1600,
+        imageQuality: 65,
+        maxWidth: 1200,
+        maxHeight: 1200,
       );
 
       if (image == null) return;
 
-      final directory = await getApplicationDocumentsDirectory();
-
-      final imageDirectory = Directory(p.join(directory.path, 'diary_images'));
-
-      if (!await imageDirectory.exists()) {
-        await imageDirectory.create(recursive: true);
-      }
-
-      final extension = p.extension(image.path);
-
-      final fileName =
-          'diary_${DateTime.now().microsecondsSinceEpoch}$extension';
-
-      final savedImage = await File(image.path)
-          .copy(p.join(imageDirectory.path, fileName));
+      final bytes = await image.readAsBytes();
 
       if (!mounted) return;
 
       setState(() {
-        imagePath = savedImage.path;
+        imageBytes = bytes;
+
+        imagePath = imagePrefix + base64Encode(bytes);
       });
     } catch (e) {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text('Image error: $e')));
+    } finally {
+      if (mounted) {
+        setState(() => pickingImage = false);
+      }
     }
   }
 
+  // Image options
   void showImageOptions() {
     showModalBottomSheet(
       context: context,
@@ -100,6 +119,7 @@ class _EditorScreenState extends State<EditorScreen> {
                   pickImage(ImageSource.gallery);
                 },
               ),
+
               ListTile(
                 leading: const Icon(Icons.camera_alt),
                 title: const Text('Take Photo'),
@@ -115,6 +135,15 @@ class _EditorScreenState extends State<EditorScreen> {
     );
   }
 
+  // Remove image
+  void removeImage() {
+    setState(() {
+      imagePath = null;
+      imageBytes = null;
+    });
+  }
+
+  // Save diary
   Future<void> saveDiary() async {
     if (saving) return;
 
@@ -137,10 +166,10 @@ class _EditorScreenState extends State<EditorScreen> {
         content: content,
         category: category,
 
-        // Preserve original date while editing.
         date: widget.diary?.date ?? DateTime.now().toIso8601String(),
 
         favorite: widget.diary?.favorite ?? 0,
+
         imagePath: imagePath,
       );
 
@@ -153,10 +182,7 @@ class _EditorScreenState extends State<EditorScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Diary saved successfully!'),
-          duration: Duration(seconds: 1),
-        ),
+        const SnackBar(content: Text('Diary saved successfully!')),
       );
 
       Navigator.pop(context, true);
@@ -181,8 +207,6 @@ class _EditorScreenState extends State<EditorScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final hasImage = imagePath != null && File(imagePath!).existsSync();
-
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.diary == null ? 'New Diary' : 'Edit Diary'),
@@ -197,9 +221,11 @@ class _EditorScreenState extends State<EditorScreen> {
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
+
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // Diary title
               TextField(
                 controller: titleController,
                 decoration: const InputDecoration(
@@ -216,15 +242,18 @@ class _EditorScreenState extends State<EditorScreen> {
 
               const SizedBox(height: 10),
 
+              // Category
               DropdownButtonFormField<String>(
                 value: category,
                 decoration: const InputDecoration(
                   labelText: 'Category',
                   border: OutlineInputBorder(),
                 ),
+
                 items: categories.map((item) {
                   return DropdownMenuItem(value: item, child: Text(item));
                 }).toList(),
+
                 onChanged: (value) {
                   if (value != null) {
                     setState(() => category = value);
@@ -234,6 +263,7 @@ class _EditorScreenState extends State<EditorScreen> {
 
               const SizedBox(height: 20),
 
+              // Diary content
               TextField(
                 controller: contentController,
                 minLines: 10,
@@ -247,11 +277,13 @@ class _EditorScreenState extends State<EditorScreen> {
 
               const SizedBox(height: 20),
 
-              if (hasImage) ...[
+              // Image preview
+              if (imageBytes != null) ...[
                 ClipRRect(
                   borderRadius: BorderRadius.circular(15),
-                  child: Image.file(
-                    File(imagePath!),
+
+                  child: Image.memory(
+                    imageBytes!,
                     height: 200,
                     width: double.infinity,
                     fit: BoxFit.cover,
@@ -260,10 +292,9 @@ class _EditorScreenState extends State<EditorScreen> {
 
                 Align(
                   alignment: Alignment.centerRight,
+
                   child: TextButton.icon(
-                    onPressed: () {
-                      setState(() => imagePath = null);
-                    },
+                    onPressed: removeImage,
                     icon: const Icon(Icons.delete, color: Colors.red),
                     label: const Text(
                       'Remove Photo',
@@ -275,22 +306,29 @@ class _EditorScreenState extends State<EditorScreen> {
 
               const SizedBox(height: 10),
 
+              // Add image
               SizedBox(
                 width: double.infinity,
+
                 child: OutlinedButton.icon(
-                  onPressed: saving ? null : showImageOptions,
+                  onPressed: saving || pickingImage ? null : showImageOptions,
+
                   icon: const Icon(Icons.add_a_photo),
-                  label: const Text('Add Photo'),
+
+                  label: Text(pickingImage ? 'Loading Image...' : 'Add Photo'),
                 ),
               ),
 
               const SizedBox(height: 15),
 
+              // Save button
               SizedBox(
                 width: double.infinity,
                 height: 52,
+
                 child: ElevatedButton.icon(
                   onPressed: saving ? null : saveDiary,
+
                   icon: saving
                       ? const SizedBox(
                           height: 20,
@@ -298,6 +336,7 @@ class _EditorScreenState extends State<EditorScreen> {
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
                       : const Icon(Icons.save),
+
                   label: Text(saving ? 'Saving...' : 'Save Diary'),
                 ),
               ),
