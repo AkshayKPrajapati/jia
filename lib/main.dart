@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+
 import 'screens/home_screen.dart';
 import 'screens/diary_screen.dart';
+import 'screens/calendar_screen.dart';
 import 'screens/settings_screen.dart';
 
 void main() {
@@ -8,26 +10,86 @@ void main() {
   runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  bool darkMode = false;
+
+  bool isLocked = false;
+
+  void changeTheme(bool value) {
+    setState(() {
+      darkMode = value;
+    });
+  }
+
+  void lockApp() {
+    setState(() {
+      isLocked = true;
+    });
+  }
+
+  void unlockApp() {
+    setState(() {
+      isLocked = false;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'My Diary',
+
+      themeMode: darkMode ? ThemeMode.dark : ThemeMode.light,
+
       theme: ThemeData(
         useMaterial3: true,
         colorSchemeSeed: Colors.deepPurple,
+        brightness: Brightness.light,
         scaffoldBackgroundColor: const Color(0xffF7F5FC),
       ),
-      home: const MainScreen(),
+
+      darkTheme: ThemeData(
+        useMaterial3: true,
+        colorSchemeSeed: Colors.deepPurple,
+        brightness: Brightness.dark,
+      ),
+
+      home: isLocked
+          ? Scaffold(
+              body: Center(
+                child: ElevatedButton(
+                  onPressed: unlockApp,
+                  child: const Text('Unlock Diary'),
+                ),
+              ),
+            )
+          : MainScreen(
+              darkMode: darkMode,
+              onThemeChanged: changeTheme,
+              onLock: lockApp,
+            ),
     );
   }
 }
 
 class MainScreen extends StatefulWidget {
-  const MainScreen({super.key});
+  final bool darkMode;
+  final ValueChanged<bool> onThemeChanged;
+  final VoidCallback onLock;
+
+  const MainScreen({
+    super.key,
+    required this.darkMode,
+    required this.onThemeChanged,
+    required this.onLock,
+  });
 
   @override
   State<MainScreen> createState() => _MainScreenState();
@@ -38,17 +100,20 @@ class _MainScreenState extends State<MainScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final pages = [
+    final List<Widget> pages = [
       const HomeScreen(),
       const DiaryScreen(),
-      const SettingsScreen(),
+      const CalendarPage(),
+      SettingsPage(
+        darkMode: widget.darkMode,
+        onThemeChanged: widget.onThemeChanged,
+        onLock: widget.onLock,
+      ),
     ];
 
     return Scaffold(
-      body: IndexedStack(
-        index: selectedIndex,
-        children: pages,
-      ),
+      body: IndexedStack(index: selectedIndex, children: pages),
+
       bottomNavigationBar: Container(
         margin: const EdgeInsets.all(15),
         padding: const EdgeInsets.symmetric(vertical: 10),
@@ -56,12 +121,14 @@ class _MainScreenState extends State<MainScreen> {
           color: Colors.deepPurple,
           borderRadius: BorderRadius.circular(30),
         ),
+
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             navItem(Icons.home, 'Home', 0),
             navItem(Icons.menu_book, 'Diary', 1),
-            navItem(Icons.settings, 'Settings', 2),
+            navItem(Icons.calendar_month, 'Calendar', 2),
+            navItem(Icons.settings, 'Settings', 3),
           ],
         ),
       ),
@@ -77,22 +144,20 @@ class _MainScreenState extends State<MainScreen> {
           selectedIndex = index;
         });
       },
+
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 250),
-        padding: const EdgeInsets.symmetric(
-          horizontal: 15,
-          vertical: 10,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+
         decoration: BoxDecoration(
           color: selected ? Colors.white : Colors.transparent,
           borderRadius: BorderRadius.circular(25),
         ),
+
         child: Row(
           children: [
-            Icon(
-              icon,
-              color: selected ? Colors.deepPurple : Colors.white,
-            ),
+            Icon(icon, color: selected ? Colors.deepPurple : Colors.white),
+
             if (selected) ...[
               const SizedBox(width: 5),
               Text(

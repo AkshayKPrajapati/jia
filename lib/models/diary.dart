@@ -1,3 +1,4 @@
+
 class Diary {
   final int? id;
   final String title;
@@ -5,6 +6,7 @@ class Diary {
   final String category;
   final String date;
   final int favorite;
+  final String? imagePath;
 
   Diary({
     this.id,
@@ -13,6 +15,7 @@ class Diary {
     required this.category,
     required this.date,
     this.favorite = 0,
+    this.imagePath,
   });
 
   Map<String, dynamic> toMap() {
@@ -23,17 +26,19 @@ class Diary {
       'category': category,
       'date': date,
       'favorite': favorite,
+      'imagePath': imagePath,
     };
   }
 
   factory Diary.fromMap(Map<String, dynamic> map) {
     return Diary(
-      id: map['id'],
-      title: map['title'],
-      content: map['content'],
-      category: map['category'],
-      date: map['date'],
-      favorite: map['favorite'],
+      id: map['id'] as int?,
+      title: map['title'] as String,
+      content: map['content'] as String,
+      category: map['category'] as String,
+      date: map['date'] as String,
+      favorite: map['favorite'] as int? ?? 0,
+      imagePath: map['imagePath'] as String?,
     );
   }
 }

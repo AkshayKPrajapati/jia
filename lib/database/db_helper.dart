@@ -1,10 +1,10 @@
+
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 import '../models/diary.dart';
 
 class DBHelper {
   static final DBHelper instance = DBHelper._init();
-
   static Database? _db;
 
   DBHelper._init();
@@ -12,9 +12,11 @@ class DBHelper {
   Future<Database> get database async {
     if (_db != null) return _db!;
 
+    final dbPath = await getDatabasesPath();
+
     _db = await openDatabase(
-      join(await getDatabasesPath(), 'my_diary.db'),
-      version: 1,
+      join(dbPath, 'my_diary.db'),
+      version: 2,
       onCreate: (db, version) async {
         await db.execute('''
           CREATE TABLE diaries(
@@ -23,34 +25,38 @@ class DBHelper {
             content TEXT NOT NULL,
             category TEXT NOT NULL,
             date TEXT NOT NULL,
-            favorite INTEGER NOT NULL DEFAULT 0
+            favorite INTEGER NOT NULL DEFAULT 0,
+            imagePath TEXT
           )
         ''');
+      },
+      onUpgrade: (db, oldVersion, newVersion) async {
+        if (oldVersion < 2) {
+          await db.execute(
+            'ALTER TABLE diaries ADD COLUMN imagePath TEXT',
+          );
+        }
       },
     );
 
     return _db!;
   }
 
-  // CREATE
   Future<int> insertDiary(Diary diary) async {
     final db = await database;
     return db.insert('diaries', diary.toMap());
   }
 
-  // READ
   Future<List<Diary>> getAllDiaries() async {
     final db = await database;
-
     final result = await db.query(
       'diaries',
-      orderBy: 'id DESC',
+      orderBy: 'date DESC',
     );
 
     return result.map((e) => Diary.fromMap(e)).toList();
   }
 
-  // UPDATE
   Future<int> updateDiary(Diary diary) async {
     final db = await database;
 
@@ -62,7 +68,6 @@ class DBHelper {
     );
   }
 
-  // DELETE
   Future<int> deleteDiary(int id) async {
     final db = await database;
 
@@ -73,7 +78,6 @@ class DBHelper {
     );
   }
 
-  // SEARCH
   Future<List<Diary>> searchDiary(String query) async {
     final db = await database;
 
@@ -81,13 +85,12 @@ class DBHelper {
       'diaries',
       where: 'title LIKE ? OR content LIKE ?',
       whereArgs: ['%$query%', '%$query%'],
-      orderBy: 'id DESC',
+      orderBy: 'date DESC',
     );
 
     return result.map((e) => Diary.fromMap(e)).toList();
   }
 
-  // FAVORITES
   Future<List<Diary>> getFavorites() async {
     final db = await database;
 
@@ -95,7 +98,6 @@ class DBHelper {
       'diaries',
       where: 'favorite = ?',
       whereArgs: [1],
-      orderBy: 'id DESC',
     );
 
     return result.map((e) => Diary.fromMap(e)).toList();
