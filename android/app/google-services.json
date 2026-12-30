@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "280670927417",
+    "project_id": "jiahelponline",
+    "storage_bucket": "jiahelponline.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:280670927417:android:97eb6ec1e2abb62ab56be8",
+        "android_client_info": {
+          "package_name": "com.example.jia"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD3H337ZfISeERfAw_yJkwsLAvRqL-sXOY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
