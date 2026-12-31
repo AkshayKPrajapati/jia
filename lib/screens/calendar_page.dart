@@ -15,8 +15,8 @@ class CalendarTab extends StatelessWidget {
       ),
       body: CalendarDatePicker(
         initialDate: DateTime.now(),
-        firstDate: DateTime(2020),
-        lastDate: DateTime(2035),
+        firstDate: DateTime(2026),
+        lastDate: DateTime(2030),
         onDateChanged: (date) => AppLogger.info('Date selected: $date'),
       ),
     );

@@ -141,7 +141,7 @@ For major changes, please open an issue first to discuss your proposal.
 
 Jia is an independent project. You can support it through financial sponsorship, hosting and infrastructure, UI/UX design, development tools, technology partnerships, or project promotion.
 
-For sponsorship or collaboration enquiries, email [infotechdeveloperswork@gmail.com](mailto:infotechdeveloperswork@gmail.com).
+For sponsorship or collaboration enquiries, email [akshayprajapatipro@gmail.com](mailto:akshayprajapatipro@gmail.com).
 
 Starring the repository also helps others discover the project.
 
@@ -150,7 +150,7 @@ Starring the repository also helps others discover the project.
 **Akshay Kumar Prajapati**, Java Backend Developer
 
 - GitHub: [@AkshayKPrajapati](https://github.com/AkshayKPrajapati)
-- Email: [infotechdeveloperswork@gmail.com](mailto:infotechdeveloperswork@gmail.com)
+- Email: [akshayprajapatipro@gmail.com](mailto:akshayprajapatipro@gmail.com)
 
 ## License
 

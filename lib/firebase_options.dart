@@ -42,47 +42,52 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions web = FirebaseOptions(
     apiKey: 'AIzaSyD12b6W8DxOQH-KS_ftTNkSoHOrROq5b1A',
-    appId: '1:280670927417:web:bdf4dd19f870d65fb56be8',
+    appId: '1:280670927417:web:3f2febdfc1a603d9b56be8',
     messagingSenderId: '280670927417',
     projectId: 'jiahelponline',
     authDomain: 'jiahelponline.firebaseapp.com',
+    databaseURL: 'https://jiahelponline-default-rtdb.firebaseio.com',
     storageBucket: 'jiahelponline.firebasestorage.app',
-    measurementId: 'G-74FBSS9KFD',
+    measurementId: 'G-MWLB1MTD4H',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyD3H337ZfISeERfAw_yJkwsLAvRqL-sXOY',
-    appId: '1:280670927417:android:97eb6ec1e2abb62ab56be8',
+    appId: '1:280670927417:android:ebc773d1d8c8ca7db56be8',
     messagingSenderId: '280670927417',
     projectId: 'jiahelponline',
+    databaseURL: 'https://jiahelponline-default-rtdb.firebaseio.com',
     storageBucket: 'jiahelponline.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyBWtfL8ATg24XnponuMav1iy0X6b3ghtVA',
-    appId: '1:280670927417:ios:591d2d02f82ead5bb56be8',
+    appId: '1:280670927417:ios:94c5b4ba96bb0ca2b56be8',
     messagingSenderId: '280670927417',
     projectId: 'jiahelponline',
+    databaseURL: 'https://jiahelponline-default-rtdb.firebaseio.com',
     storageBucket: 'jiahelponline.firebasestorage.app',
-    iosBundleId: 'com.example.jia',
+    iosBundleId: 'com.app.jiaonline',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyBWtfL8ATg24XnponuMav1iy0X6b3ghtVA',
-    appId: '1:280670927417:ios:591d2d02f82ead5bb56be8',
+    appId: '1:280670927417:ios:327f5d4386dd69cfb56be8',
     messagingSenderId: '280670927417',
     projectId: 'jiahelponline',
+    databaseURL: 'https://jiahelponline-default-rtdb.firebaseio.com',
     storageBucket: 'jiahelponline.firebasestorage.app',
     iosBundleId: 'com.example.jia',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
     apiKey: 'AIzaSyD12b6W8DxOQH-KS_ftTNkSoHOrROq5b1A',
-    appId: '1:280670927417:web:8170c71a08bae8efb56be8',
+    appId: '1:280670927417:web:ffdf140060e8782cb56be8',
     messagingSenderId: '280670927417',
     projectId: 'jiahelponline',
     authDomain: 'jiahelponline.firebaseapp.com',
+    databaseURL: 'https://jiahelponline-default-rtdb.firebaseio.com',
     storageBucket: 'jiahelponline.firebasestorage.app',
-    measurementId: 'G-PNRVL3B5J0',
+    measurementId: 'G-QDZ46J45D2',
   );
 }
